@@ -1,0 +1,283 @@
+@use '../config/mixins' as *;
+
+// Figma: sky panel 1888 x 994 (16px from the edges, radius 64), text from 162px,
+// the showcase card (1154 x 719) starts 55px under the platforms and goes 350px into
+// the panel (--hero-overlap). The panel's bottom corners next to the card curve up
+// into the card's sides (.hero-corner, 102px).
+.hero {
+    --panel-radius: 64px; // 64px corners on every screen, as the footer
+    --hero-overlap: 350px;
+    --showcase-width: 1154px;
+    position: relative;
+
+    @include devices(lg) {
+        --hero-overlap: 260px;
+    }
+
+    @include devices(sm) {
+        --hero-overlap: 120px;
+    }
+
+    &-head {
+        position: relative;
+        isolation: isolate;
+        margin: 0 var(--panel-inset);
+        padding: 162px 0 calc(55px + var(--hero-overlap));
+        border-radius: var(--panel-radius);
+        overflow: hidden;
+        color: white;
+
+        @include devices(lg) {
+            padding-top: 120px;
+        }
+
+        @include devices(sm) {
+            padding-top: 64px;
+            padding-bottom: calc(32px + var(--hero-overlap));
+        }
+    }
+
+    &-sky {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+    }
+
+    &-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 32px;
+    }
+
+    &-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        max-width: 983px;
+        text-align: center;
+    }
+
+    &-badge {
+        padding: 10px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, .2);
+        text-transform: uppercase;
+        @include font($size: 16px);
+
+        @include devices(sm) {
+            font-size: 12px;
+        }
+    }
+
+    &-title {
+        // 76px, two lines at full width (Figma)
+        max-width: 12.5em;
+        @include font($size: 76px, $weight: 500, $line-height: 1.1);
+
+        @include devices(xl) {
+            font-size: 64px;
+        }
+
+        @include devices(md) {
+            font-size: 48px;
+        }
+
+        @include devices(sm) {
+            font-size: 34px;
+        }
+    }
+
+    &-text {
+        max-width: 964px;
+        @include font($size: 18px);
+
+        @include devices(sm) {
+            font-size: 16px;
+        }
+    }
+
+    // a 1.5px line on top: white fading out at both ends, layer at 40%
+    &-platforms {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        width: 100%;
+        max-width: var(--showcase-width);
+        padding-top: 16px;
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            height: 1.5px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, white 50%, rgba(255, 255, 255, 0) 100%);
+            opacity: .4;
+        }
+
+        &-title {
+            @include font($size: 18px);
+        }
+
+        &-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+
+            @include devices(sm) {
+                gap: 8px;
+            }
+        }
+    }
+
+    &-corner {
+        position: absolute;
+        bottom: 0;
+        left: calc(50% - min(var(--showcase-width) / 2, 50% - var(--gutter)) - 102px);
+        width: 102px;
+        height: 102px;
+
+        &--right {
+            left: auto;
+            right: calc(50% - min(var(--showcase-width) / 2, 50% - var(--gutter)) - 102px);
+            scale: -1 1;
+        }
+
+        // the card is almost as wide as the panel there: plain rounded corners instead
+        @include devices(lg) {
+            display: none;
+        }
+    }
+
+    // ---- showcase card: video + member organisations
+    &-showcase {
+        position: relative;
+        width: min(var(--showcase-width), calc(100% - (var(--gutter) + var(--panel-inset)) * 2));
+        margin: calc(var(--hero-overlap) * -1) auto 0;
+        padding: 16px;
+        border-radius: var(--panel-radius);
+        background: white;
+
+        @include devices(sm) {
+            padding: 8px;
+        }
+
+    }
+
+    // the video plus a gradient light running round its 4px border
+    &-media {
+        position: relative;
+        border-radius: calc(var(--panel-radius) - 16px);
+
+        @include devices(sm) {
+            border-radius: calc(var(--panel-radius) - 8px);
+        }
+
+        .border-run {
+            @include devices(sm) {
+                --border-run-width: 2px;
+            }
+        }
+    }
+
+    &-video {
+        aspect-ratio: 1122 / 564;
+        overflow: hidden;
+        border: 4px solid var(--slate200);
+        border-radius: calc(var(--panel-radius) - 16px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, .1);
+
+        video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @include devices(sm) {
+            border-width: 2px;
+            border-radius: calc(var(--panel-radius) - 8px);
+        }
+    }
+
+    &-members {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        padding: 23px 0 8px;
+
+        &-title {
+            color: var(--slate600);
+            @include font($size: 18px);
+        }
+
+        // white fades at both ends (Figma: 93px)
+        &-track {
+            position: relative;
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+
+            &::before,
+            &::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                z-index: 1;
+                width: 93px;
+                background: linear-gradient(90deg, white 0%, rgba(255, 255, 255, 0) 100%);
+            }
+
+            &::before {
+                left: 0;
+            }
+
+            &::after {
+                right: 0;
+                scale: -1 1;
+            }
+        }
+
+        &-list {
+            display: flex;
+            flex: none;
+            align-items: center;
+            gap: 52px;
+            padding-right: 52px;
+            animation: heroMembers 40s linear infinite;
+
+            @media (prefers-reduced-motion: reduce) {
+                animation: none;
+            }
+        }
+    }
+
+    &-member {
+        flex: none;
+        width: auto;
+        height: 38px;
+        object-fit: contain;
+
+        &--faded {
+            opacity: .8;
+        }
+
+        @include devices(sm) {
+            height: 30px;
+        }
+    }
+}
+
+@keyframes heroMembers {
+    to {
+        transform: translateX(-100%);
+    }
+}

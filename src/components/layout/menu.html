@@ -1,0 +1,87 @@
+<!-- Mobile menu (below 1200px): the page background (light, thin diagonal lines) with a slate frame
+     inside and a light running round it. Links, our platforms, contacts and socials;
+     items come in one by one (--i). -->
+<div class="offcanvas offcanvas-end mobile-menu" tabindex="-1" id="offcanvasMenu" aria-labelledby="offcanvasMenuLabel">
+    <div class="mobile-menu-frame">
+        <span class="border-run" aria-hidden="true"></span>
+
+        <div class="mobile-menu-head">
+            <a href="@/index.html" class="mobile-menu-logo" aria-label="Bosh sahifa">
+                <img src="@/images/logo-mark.svg" width="51" height="40" alt="">
+                <img src="@/images/logo-text.svg" width="78" height="22" alt="NQAAE">
+            </a>
+            <button type="button" class="mobile-menu-close" data-bs-dismiss="offcanvas" aria-label="Yopish">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentcolor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+        </div>
+
+        <div class="mobile-menu-body" data-lenis-prevent>
+            <p class="mobile-menu-title" id="offcanvasMenuLabel">Menyu</p>
+            <nav aria-label="Mobil menyu">
+                <ul class="mobile-menu-list">
+                    <li style="--i: 0"><a href="#" class="mobile-menu-link">Agentlik<span class="mobile-menu-arrow"><img src="@/images/icon-chevron-right-blue.svg" width="20" height="20" alt=""></span></a></li>
+                    <li style="--i: 1"><a href="#" class="mobile-menu-link">Akkreditatsiya<span class="mobile-menu-arrow"><img src="@/images/icon-chevron-right-blue.svg" width="20" height="20" alt=""></span></a></li>
+                    <li style="--i: 2"><a href="#" class="mobile-menu-link">Reyting<span class="mobile-menu-arrow"><img src="@/images/icon-chevron-right-blue.svg" width="20" height="20" alt=""></span></a></li>
+                    <li style="--i: 3"><a href="#" class="mobile-menu-link">Ochiq ma’lumotlar<span class="mobile-menu-arrow"><img src="@/images/icon-chevron-right-blue.svg" width="20" height="20" alt=""></span></a></li>
+                    <li style="--i: 4"><a href="#" class="mobile-menu-link">Ilm-fan va tadqiqotlar<span class="mobile-menu-arrow"><img src="@/images/icon-chevron-right-blue.svg" width="20" height="20" alt=""></span></a></li>
+                    <li style="--i: 5"><a href="#" class="mobile-menu-link">Yangiliklar<span class="mobile-menu-arrow"><img src="@/images/icon-chevron-right-blue.svg" width="20" height="20" alt=""></span></a></li>
+                    <li style="--i: 6"><a href="#" class="mobile-menu-link">FAQ<span class="mobile-menu-arrow"><img src="@/images/icon-chevron-right-blue.svg" width="20" height="20" alt=""></span></a></li>
+                    <li style="--i: 7"><a href="#" class="mobile-menu-link">Bog’lanish<span class="mobile-menu-arrow"><img src="@/images/icon-chevron-right-blue.svg" width="20" height="20" alt=""></span></a></li>
+                </ul>
+            </nav>
+
+            <div class="mobile-menu-block" style="--i: 8">
+                <p class="mobile-menu-title">Bizning platformalar</p>
+                <div class="mobile-menu-platforms">
+                    <a href="#" class="platform-pill">
+                        <span class="platform-pill-in">
+                            <img class="platform-pill-icon" src="@/images/platform-accreditation.svg" width="30" height="24" alt="">
+                            Akkreditatsiya platformasi
+                        </span>
+                    </a>
+                    <a href="#" class="platform-pill platform-pill--outfit">
+                        <span class="platform-pill-in">
+                            <img class="platform-pill-icon" src="@/images/platform-qualifications.svg" width="24" height="24" alt="">
+                            Milliy Malakalar Reestri
+                        </span>
+                    </a>
+                    <a href="#" class="platform-pill platform-pill--outfit">
+                        <span class="platform-pill-in">
+                            <img class="platform-pill-icon" src="@/images/platform-bsi.svg" width="45" height="24" alt="">
+                            BSI patformasi
+                        </span>
+                    </a>
+                    <a href="#" class="platform-pill platform-pill--outfit">
+                        <span class="platform-pill-in">
+                            <img class="platform-pill-icon" src="@/images/platform-rating.svg" width="24" height="24" alt="">
+                            Milliy reyting platformasi
+                        </span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="mobile-menu-block mobile-menu-footer" style="--i: 9">
+                <a href="tel:+998555053030" class="mobile-menu-contact">
+                    <span class="mobile-menu-contact-icon"><img src="@/images/footer-phone.svg" width="24" height="24" alt=""></span>
+                    <span class="mobile-menu-contact-text">
+                        <span>Telefon raqam</span>
+                        +998 55 505 30 30
+                    </span>
+                </a>
+                <a href="mailto:info@nqaae.uz" class="mobile-menu-contact">
+                    <span class="mobile-menu-contact-icon"><img src="@/images/footer-mail.svg" width="24" height="24" alt=""></span>
+                    <span class="mobile-menu-contact-text">
+                        <span>Elektron manzil</span>
+                        info@nqaae.uz
+                    </span>
+                </a>
+                <div class="mobile-menu-socials">
+                    <a href="#" class="mobile-menu-social" target="_blank" rel="noopener" aria-label="Facebook"><img src="@/images/footer-facebook.svg" width="28" height="28" alt=""></a>
+                    <a href="#" class="mobile-menu-social" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="@/images/footer-linkedin.svg" width="28" height="28" alt=""></a>
+                    <a href="#" class="mobile-menu-social" target="_blank" rel="noopener" aria-label="Telegram"><img src="@/images/footer-telegram.svg" width="28" height="28" alt=""></a>
+                    <a href="#" class="mobile-menu-social" target="_blank" rel="noopener" aria-label="Instagram"><img src="@/images/footer-instagram.svg" width="28" height="28" alt=""></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

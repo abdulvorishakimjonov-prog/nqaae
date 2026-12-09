@@ -1,0 +1,42 @@
+<header class="header">
+    <div class="header-container">
+        <a href="@/index.html" class="header-logo" aria-label="Bosh sahifa">
+            <img class="header-logo-mark" src="@/images/logo-mark.svg" width="51" height="40" alt="">
+            <img class="header-logo-text" src="@/images/logo-text.svg" width="78" height="22" alt="NQAAE">
+        </a>
+
+        <nav class="header-menu" aria-label="Asosiy menyu">
+            <a href="#" class="header-menu-link">Agentlik</a>
+            <a href="#" class="header-menu-link">Akkreditatsiya</a>
+            <a href="#" class="header-menu-link">Reyting</a>
+            <a href="#" class="header-menu-link">Ochiq ma’lumotlar</a>
+            <a href="#" class="header-menu-link">Ilm-fan va tadqiqotlar</a>
+            <a href="#" class="header-menu-link">Yangiliklar</a>
+            <a href="#" class="header-menu-link">FAQ</a>
+            <a href="#" class="header-menu-link">Bog’lanish</a>
+        </nav>
+
+        <div class="header-actions">
+            <!-- Language switch (Figma "Frame 25"): Bootstrap dropdown -->
+            <div class="dropdown lang">
+                <button type="button" class="lang-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Tilni tanlash">
+                    <img class="lang-flag" src="@/images/flag-uz.svg" width="20" height="20" alt="">
+                    <span class="lang-text">O’zbekcha</span>
+                    <img class="lang-chevron" src="@/images/icon-chevron-down.svg" width="20" height="20" alt="">
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end lang-menu">
+                    <li><a class="lang-item is-active" href="#" lang="uz">O’zbekcha</a></li>
+                    <li><a class="lang-item" href="#" lang="uz-Cyrl">Ўзбекча</a></li>
+                    <li><a class="lang-item" href="#" lang="ru">Русский</a></li>
+                    <li><a class="lang-item" href="#" lang="en">English</a></li>
+                </ul>
+            </div>
+            <button type="button" class="header-burger" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu"
+                aria-controls="offcanvasMenu" aria-label="Menyuni ochish">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </div>
+</header>

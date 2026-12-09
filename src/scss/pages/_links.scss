@@ -1,0 +1,90 @@
+@use '../config/mixins' as *;
+
+// Figma "Frame 1948757224": 3 x 2 cards (452px, 20px apart), white with a slate frame inside
+.links {
+    .container {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+    }
+
+    &-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+
+        @include devices(lg) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @include devices(xs) {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+    }
+}
+
+.link-card {
+    display: flex;
+    padding: 10px;
+    border-radius: 32px;
+    background: white;
+    box-shadow: 0 1px 2px rgba(10, 13, 18, .05);
+    color: var(--slate900);
+    transition: box-shadow .3s ease, transform .3s ease;
+
+    &-in {
+        position: relative;
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        min-height: 184px;
+        padding: 14px 24px 20px;
+        border: 2px solid var(--slate200);
+        border-radius: 22px;
+        text-align: center;
+        transition: border-color .3s ease;
+    }
+
+    // on hover a light runs round the slate frame
+    .border-run {
+        --border-run-width: 2px;
+        --border-run-length: 22%;
+        --border-run-duration: 4s;
+        inset: -2px;
+        border-radius: 24px;
+        opacity: 0;
+        transition: opacity .4s ease;
+    }
+
+    &:hover .border-run {
+        opacity: 1;
+    }
+
+    &-icon {
+        width: 74px;
+        height: 74px;
+        object-fit: contain;
+    }
+
+    &-title {
+        max-width: 324px;
+        @include font($size: 22px, $weight: 500, $line-height: 1.4);
+
+        @include devices(sm) {
+            font-size: 18px;
+        }
+    }
+
+    &:hover {
+        color: var(--slate900);
+        box-shadow: 0 12px 32px rgba(15, 23, 43, .08);
+        transform: translateY(-4px);
+    }
+
+    &:hover &-in {
+        border-color: #9ED8CB;
+    }
+}

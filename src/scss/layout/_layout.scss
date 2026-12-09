@@ -1,0 +1,184 @@
+@use '../config/mixins' as *;
+
+.main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-gap);
+    padding-bottom: 200px;
+
+    @include devices(md) {
+        padding-bottom: 96px;
+    }
+
+    @include devices(sm) {
+        padding-bottom: 56px;
+    }
+}
+
+// Section heading (Figma: small white label + 42px title, its second part in the brand gradient)
+//   centred:             .section-head
+//   left aligned:        .section-head.section-head--start
+//   on the dark block:   .section-head.section-head--light
+.section-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    max-width: 526px;
+    margin: 0 auto;
+    text-align: center;
+
+    &--start {
+        align-items: flex-start;
+        margin: 0;
+        text-align: left;
+    }
+
+    &--light .section-label {
+        background: rgba(255, 255, 255, .2);
+        box-shadow: none;
+        color: white;
+    }
+
+    &--light .section-title {
+        color: white;
+
+        span {
+            background: none;
+            color: rgba(255, 255, 255, .6);
+        }
+    }
+}
+
+.section-label {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 1px 1px rgba(10, 13, 18, .05);
+    color: var(--blue900);
+    @include font($size: 16px, $weight: 500);
+}
+
+.section-title {
+    color: var(--slate900);
+    @include font($size: 42px, $weight: 500);
+
+    // the accent always starts on its own line, as in Figma
+    span {
+        display: block;
+        @include gradient-text;
+    }
+
+    @include devices(md) {
+        font-size: 34px;
+    }
+
+    @include devices(sm) {
+        font-size: 28px;
+    }
+}
+
+// Platform link (Figma: white 2px frame around a 2px slate border).
+// Used in the hero (48px tall) and on the about photo (.platform-pill--large, 62px).
+.platform-pill {
+    display: flex;
+    flex: none;
+    padding: 2px;
+    border-radius: 12px;
+    background: white;
+    color: var(--slate900);
+    white-space: nowrap;
+    transition: box-shadow .3s ease, transform .3s ease;
+    @include font($size: 16px);
+
+    &-in {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 48px;
+        padding: 12px 8px;
+        border: 2px solid var(--slate200);
+        border-radius: 10px;
+        transition: border-color .3s ease;
+    }
+
+    &-icon {
+        width: auto;
+        height: 24px;
+        object-fit: contain;
+    }
+
+    &--outfit {
+        font-family: outfit, sans-serif;
+    }
+
+    &--large &-in {
+        height: 58px;
+        padding: 12px;
+    }
+
+    &:hover {
+        color: var(--slate900);
+        box-shadow: 0 8px 24px rgba(15, 23, 43, .12);
+        transform: translateY(-2px);
+    }
+
+    &:hover &-in {
+        border-color: #9ED8CB;
+    }
+}
+
+// Dropdown menus (language switch, regions filter): same white card for both
+.dropdown-menu {
+    min-width: 200px;
+    padding: 6px;
+    border: 1px solid var(--slate200);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(15, 23, 43, .12);
+}
+
+// ---- running border light
+// <span class="border-run"> inside a positioned, rounded parent: a gradient piece of the
+// border keeps running round it, with a soft glow. Width, length, colours and speed
+// come from the custom properties (--border-run-delay shifts the start).
+@property --border-run-angle {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+
+.border-run {
+    --border-run-width: 4px;
+    --border-run-length: 26%;
+    --border-run-colors: #3E7BB6, #23939F, #19AE8B;
+    --border-run-duration: 8s;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    filter: drop-shadow(0 0 3px rgba(35, 147, 159, .7));
+
+    // the conic gradient turns; the mask leaves only the border ring of it visible
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        padding: var(--border-run-width);
+        border-radius: inherit;
+        background: conic-gradient(from var(--border-run-angle), transparent 0 calc(100% - var(--border-run-length)), var(--border-run-colors), transparent);
+        mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        animation: borderRun var(--border-run-duration) linear var(--border-run-delay, 0s) infinite;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
+    }
+}
+
+@keyframes borderRun {
+    to {
+        --border-run-angle: 360deg;
+    }
+}

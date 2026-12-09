@@ -1,0 +1,202 @@
+@use '../config/mixins' as *;
+
+// Figma "Frame 1948757215". Stage 1888 x 412: three rows of logos in a 1606px column
+// (the 1st and 3rd 1396px wide, the 2nd the full 1606px), a glass lens (356 x 410) in
+// the middle with the same rows in colour, page-coloured fades on both sides.
+// Rows: logos 60px tall, 52px apart; track 2522px. Motion (Figma): 20s linear, boomerang,
+// rows 1 and 3 go 1126px left, row 2 goes 916px right.
+.partners {
+    --lens-width: 356px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding-bottom: 36px; // the Figma frame is 630px tall, 36px more than its content
+    overflow: hidden;
+
+    @include devices(sm) {
+        --lens-width: 260px;
+    }
+
+    &-stage {
+        position: relative;
+        height: 412px;
+
+        // page-coloured fades (742px each)
+        &::before,
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            z-index: 2;
+            width: min(742px, 40%);
+            pointer-events: none;
+            background: linear-gradient(90deg, var(--page) 0%, rgba(248, 252, 255, 0) 100%);
+        }
+
+        &::before {
+            left: 0;
+        }
+
+        &::after {
+            right: 0;
+            scale: -1 1;
+        }
+    }
+
+    &-rows {
+        position: absolute;
+        top: 83px;
+        left: calc(50% - 803px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 56px;
+        width: 1606px;
+    }
+
+    &-row {
+        position: relative;
+        width: 1396px;
+        height: 60px;
+        overflow: hidden;
+
+        &--wide {
+            width: 100%;
+        }
+    }
+
+    &-track {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: flex;
+        align-items: center;
+        gap: 52px;
+        animation: partnersLeft 20s linear infinite alternate;
+
+        > img,
+        > span {
+            flex: none;
+            height: 60px;
+        }
+
+        > img {
+            width: auto;
+            object-fit: contain;
+        }
+
+        &--reverse {
+            left: auto;
+            right: 0;
+            animation-name: partnersRight;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
+    }
+
+    // one logo is cropped in Figma (230 x 60 window, picture 111% x 135%)
+    &-logo-crop {
+        display: block;
+        width: 230px;
+        overflow: hidden;
+
+        img {
+            width: 111.11%;
+            max-width: none;
+            height: 135%;
+            object-fit: fill;
+        }
+    }
+
+    // outside the lens: grey and faded
+    &-stage > &-rows &-track {
+        > img,
+        > span {
+            mix-blend-mode: luminosity;
+            opacity: .4;
+        }
+    }
+
+    // ---- the lens: its rows sit exactly where the outer ones are
+    &-lens {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        z-index: 3;
+        width: var(--lens-width);
+        height: 410px;
+        overflow: hidden;
+        translate: -50% 0;
+        border: 2px solid var(--slate200);
+        border-radius: 32px;
+        background: rgba(255, 255, 255, .4);
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            box-shadow: inset 0 0 15px var(--slate200);
+        }
+
+        &-logo {
+            position: absolute;
+            top: 18px;
+            left: 50%;
+            display: flex;
+            align-items: center;
+            gap: 6.5px;
+            translate: -50% 0;
+
+            img {
+                width: auto;
+                height: 33px;
+                object-fit: contain;
+
+                &:last-child {
+                    height: 18px;
+                }
+            }
+        }
+
+        &-rows {
+            position: absolute;
+            inset: 0;
+
+            // the lens content box starts 2px (border) lower and further right
+            .partners-rows {
+                top: 81px;
+                left: calc(var(--lens-width) / 2 - 803px - 2px);
+            }
+        }
+    }
+
+    // light running round the lens border (Figma: a 66px glow on the top edge);
+    // sits outside the lens because the lens clips its own border
+    &-lens-border {
+        --border-run-width: 2px;
+        --border-run-length: 12%;
+        --border-run-colors: #4E9BE6, #2CC3D3, #19E8B7;
+        inset: 0 auto auto 50%;
+        z-index: 4;
+        width: var(--lens-width);
+        height: 410px;
+        border-radius: 32px;
+        translate: -50% 0;
+    }
+}
+
+@keyframes partnersLeft {
+    to {
+        transform: translateX(-1126px);
+    }
+}
+
+@keyframes partnersRight {
+    to {
+        transform: translateX(916px);
+    }
+}

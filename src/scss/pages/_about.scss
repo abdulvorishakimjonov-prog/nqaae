@@ -1,0 +1,397 @@
+@use '../config/mixins' as *;
+
+// Figma "Frame 1948757250": heading block (991px) and a 300px photo with the platforms scheme
+.about {
+    .container {
+        display: flex;
+        flex-direction: column;
+        gap: 44px;
+
+        @include devices(sm) {
+            gap: 32px;
+        }
+    }
+
+    &-head {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        max-width: 991px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    &-text {
+        color: var(--slate700);
+        @include font($size: 18px);
+
+        @include devices(sm) {
+            font-size: 16px;
+        }
+    }
+
+    // the photo is 785px tall in Figma and pinned to the bottom of the 300px box
+    &-media {
+        position: relative;
+        isolation: isolate;
+        height: 300px;
+        overflow: hidden;
+        border-radius: 32px;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: rgba(0, 0, 0, .06);
+        }
+
+        @include devices(lg) {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: auto;
+            min-height: 300px;
+            padding: 40px 24px;
+        }
+
+        @include devices(sm) {
+            border-radius: 24px;
+            padding: 32px 16px;
+        }
+    }
+
+    &-media-image {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        object-position: center 76.8%;
+    }
+}
+
+// ---- scheme: 1244 x 148, 76px from the top. Wires and brackets keep their Figma places
+// in % of the width, the pills stick to the sides, so it also fits a 1200px screen.
+.about-scheme {
+    position: absolute;
+    top: 76px;
+    left: 50%;
+    width: min(1244px, 100%);
+    --about-cycle: 4s;
+    height: 148px;
+    translate: -50% 0;
+
+    // wires and brackets (inline SVG): a white line with a light on top of it.
+    // One 4s cycle for everything: the logo pulses, the light leaves it along all four
+    // wires (0-50%), splits at the bracket and runs to the platform (45-62%), then goes
+    // round the platform's frame both ways (58-94%).
+    // Wire paths go platform -> logo, bracket paths go wire -> platform.
+    &-line {
+        position: absolute;
+        height: 34px;
+        overflow: visible;
+
+        &--1 {
+            top: 84px;
+            left: 52.17%;
+            width: 14.95%;
+        }
+
+        &--2 {
+            top: 30px;
+            left: 47.75%;
+            width: 27.73%;
+            scale: 1 -1;
+        }
+
+        &--3 {
+            top: 84px;
+            left: 32.48%;
+            width: 15.35%;
+            scale: -1 1;
+        }
+
+        &--4 {
+            top: 30px;
+            left: 24.52%;
+            width: 27.73%;
+            scale: -1 -1;
+        }
+    }
+
+    &-wire,
+    &-pulse {
+        stroke-width: 2px;
+        vector-effect: non-scaling-stroke;
+    }
+
+    &-wire {
+        stroke: white;
+    }
+
+    &-pulse {
+        stroke: #19E8B7;
+        stroke-width: 3px;
+        stroke-dasharray: 20 100;
+        stroke-dashoffset: -100;
+        stroke-linecap: round;
+        filter: drop-shadow(0 0 3px #2CC3D3) drop-shadow(0 0 8px #4E9BE6);
+        animation: aboutWire var(--about-cycle) linear infinite;
+
+        // on a bracket the light is longer: the path is short
+        &--end {
+            stroke-dasharray: 35 100;
+            stroke-dashoffset: 35;
+            animation-name: aboutBracket;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            display: none;
+        }
+    }
+
+    // the small hooks between a pill and its wire
+    &-bracket {
+        position: absolute;
+        width: 40px;
+        height: 30px;
+        overflow: visible;
+
+        &--1 {
+            top: 102px;
+            left: 29.26%;
+        }
+
+        &--2 {
+            top: 102px;
+            left: 67.12%;
+            scale: -1 1;
+        }
+
+        &--3 {
+            top: 16px;
+            left: 75.48%;
+            scale: -1 1;
+        }
+
+        &--4 {
+            top: 16px;
+            left: 21.3%;
+        }
+    }
+
+    &-glass {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 112px;
+        height: 100px;
+        translate: -50% -50%;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, .2);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+    }
+
+    &-logo {
+        position: absolute;
+        top: 31px;
+        left: 50%;
+        display: flex;
+        padding: 6.8px;
+        translate: -50% 0;
+        border-radius: 18px;
+        background: var(--main-gradient);
+        animation: aboutLogo var(--about-cycle) linear infinite;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
+
+        &-in {
+            display: flex;
+            padding: 11.3px;
+            border: 1.13px solid rgba(255, 255, 255, .5);
+            border-radius: 11.3px;
+            background: var(--main-gradient);
+        }
+
+        img {
+            width: 58px;
+            height: 47.5px;
+        }
+    }
+
+    &-pill--1 {
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+
+    &-pill--2 {
+        position: absolute;
+        top: 86px;
+        left: 133px;
+    }
+
+    &-pill--3 {
+        position: absolute;
+        top: 86px;
+        right: 11.25%;
+        width: 231px;
+    }
+
+    &-pill--4 {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 265px;
+    }
+
+    // the light coming off the bracket: enters the white frame on the wire side and runs
+    // round it both ways until the two halves meet on the other side
+    &-pill-light {
+        position: absolute;
+        inset: 0;
+        padding: 2px;
+        border-radius: inherit;
+        background: conic-gradient(from var(--about-pill-from, 90deg),
+                transparent calc(var(--about-pill-run) - 70deg),
+                #4E9BE6 calc(var(--about-pill-run) - 35deg),
+                #19E8B7 var(--about-pill-run),
+                transparent var(--about-pill-run) calc(360deg - var(--about-pill-run)),
+                #19E8B7 calc(360deg - var(--about-pill-run)),
+                #4E9BE6 calc(395deg - var(--about-pill-run)),
+                transparent calc(430deg - var(--about-pill-run)));
+        opacity: 0;
+        filter: drop-shadow(0 0 3px #2CC3D3) drop-shadow(0 0 6px #4E9BE6);
+        pointer-events: none;
+        mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+        animation: aboutPill var(--about-cycle) linear infinite;
+
+        @media (prefers-reduced-motion: reduce) {
+            display: none;
+        }
+    }
+
+    // the right-hand platforms get the light on their left side
+    &-pill--3,
+    &-pill--4 {
+        --about-pill-from: 270deg;
+    }
+
+    &-pill--3 .platform-pill-in,
+    &-pill--4 .platform-pill-in {
+        width: 100%;
+    }
+
+    &-pill--4 .platform-pill-in {
+        justify-content: space-between;
+    }
+
+    // tablets and phones: the logo with the four pills under it
+    @include devices(lg) {
+        position: relative;
+        top: auto;
+        left: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        width: 100%;
+        height: auto;
+        translate: none;
+
+        &-line,
+        &-bracket,
+        &-glass,
+        &-pill-light {
+            display: none;
+        }
+
+        &-logo {
+            position: static;
+            translate: none;
+        }
+
+        &-pills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        &-pill--1,
+        &-pill--2,
+        &-pill--3,
+        &-pill--4 {
+            position: static;
+            width: auto;
+        }
+
+        &-pill--4 .platform-pill-in {
+            gap: 8px;
+        }
+    }
+}
+
+@keyframes aboutWire {
+    0% {
+        stroke-dashoffset: -100;
+    }
+
+    50%,
+    100% {
+        stroke-dashoffset: 20;
+    }
+}
+
+@keyframes aboutBracket {
+    0%,
+    45% {
+        stroke-dashoffset: 35;
+    }
+
+    62%,
+    100% {
+        stroke-dashoffset: -100;
+    }
+}
+
+@property --about-pill-run {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+// two halves of the light grow from the entry point to the far side of the pill
+@keyframes aboutPill {
+    0%,
+    58% {
+        --about-pill-run: 0deg;
+        opacity: 0;
+    }
+
+    62%,
+    86% {
+        opacity: 1;
+    }
+
+    94%,
+    100% {
+        --about-pill-run: 190deg;
+        opacity: 0;
+    }
+}
+
+// the logo sends the light out: a soft ring at the start of each cycle
+@keyframes aboutLogo {
+    0% {
+        box-shadow: 0 0 0 0 rgba(25, 232, 183, .6);
+    }
+
+    30%,
+    100% {
+        box-shadow: 0 0 0 14px rgba(25, 232, 183, 0);
+    }
+}

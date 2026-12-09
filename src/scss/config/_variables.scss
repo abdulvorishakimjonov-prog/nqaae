@@ -1,0 +1,57 @@
+@use "./mixins" as *;
+
+:root {
+    // Figma "color/slate"
+    --slate50: #F8FAFC;
+    --slate100: #F1F5F9;
+    --slate200: #E2E8F0;
+    --slate300: #CAD5E2;
+    --slate500: #62748E;
+    --slate600: #45556C;
+    --slate700: #314158;
+    --slate800: #1D293D;
+    --slate900: #0F172B;
+
+    // Figma "color/blue"
+    --blue500: #2B7FFF;
+    --blue900: #1C398E;
+    --blue950: #162456;
+
+    // Figma "color/teal"
+    --teal600: #009689;
+
+    // NQAAE brand: page background and the "main_gradient" (teal -> blue, right to left)
+    --page: #F8FCFF;
+    // thin "/" lines, 10px apart (#CAD5E2, 0.5px, the Figma pattern layer at 30%)
+    --page-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M0 10 10 0M-1 1 1-1M9 11l2-2' stroke='%23CAD5E2' stroke-width='.5' stroke-opacity='.3'/%3E%3C/svg%3E");
+    --navy: #162456;
+    --main-gradient: linear-gradient(270deg, #19AE8B 0%, #23939F 50%, #3E7BB6 100%);
+    // the short glowing lines of the diagrams (about, partners)
+
+    // Figma: header 69px, content 1396px in a 1920px frame; the header row is wider (1640px).
+    // The large rounded blocks (hero, regions, footer) sit 16px from the screen edges.
+    --height-header: 69px;
+    --width-container: 1396px;
+    --width-header: 1640px;
+    --gutter: 24px;
+    --panel-inset: 16px;
+    --panel-radius: 64px;
+    --section-gap: 120px;
+
+    @include devices(lg) {
+        --panel-radius: 40px;
+        --section-gap: 96px;
+    }
+
+    @include devices(md) {
+        --height-header: 64px;
+        --section-gap: 72px;
+    }
+
+    @include devices(sm) {
+        --gutter: 16px;
+        --panel-inset: 8px;
+        --panel-radius: 28px;
+        --section-gap: 56px;
+    }
+}

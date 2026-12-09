@@ -1,0 +1,282 @@
+@use '../config/mixins' as *;
+
+// Mobile menu: Bootstrap offcanvas from the right, floating 12px from the edges.
+// The page background (light, thin diagonal lines), a 2px slate frame 8px inside
+// (as on the quote card) and a light running round it.
+.mobile-menu {
+    --bs-offcanvas-width: min(440px, calc(100vw - 24px));
+    bottom: 12px;
+    height: auto;
+    padding: 8px;
+    border-radius: 32px;
+    background-color: var(--page);
+    background-image: var(--page-pattern);
+    box-shadow: 0 24px 48px rgba(15, 23, 43, .16);
+    color: var(--slate900);
+
+    // Bootstrap: top/right 0 and translateX(100%); here 12px from the edges,
+    // so it goes 24px further to leave the screen completely
+    &.offcanvas-end {
+        top: 12px;
+        right: 12px;
+        border: none;
+        transform: translateX(calc(100% + 24px));
+    }
+
+    &.showing,
+    &.show:not(.hiding) {
+        transform: none;
+    }
+
+    &-frame {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        overflow: hidden;
+        border: 2px solid var(--slate200);
+        border-radius: 24px;
+
+        .border-run {
+            --border-run-width: 2px;
+            --border-run-length: 18%;
+            --border-run-duration: 9s;
+            inset: -2px;
+            border-radius: 26px;
+        }
+    }
+
+    &-head {
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--slate200);
+    }
+
+    &-logo {
+        gap: 8px;
+
+        img {
+            width: auto;
+            height: 40px;
+            object-fit: contain;
+
+            &:last-child {
+                height: 22px;
+            }
+        }
+    }
+
+    // same tile as the language switch
+    &-close {
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: var(--slate100);
+        color: var(--slate800);
+        transition: background-color .3s ease, transform .3s ease;
+
+        &:hover {
+            background: var(--slate200);
+            transform: rotate(90deg);
+        }
+    }
+
+    &-body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 12px;
+        padding: 20px 18px 18px;
+        overflow-y: auto;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    &-title {
+        color: var(--slate600);
+        @include font($size: 14px, $weight: 500);
+    }
+
+    &-list {
+        display: flex;
+        flex-direction: column;
+    }
+
+    // title + arrow tile; lines between the rows
+    &-link {
+        width: 100%;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--slate200);
+        color: var(--slate900);
+        transition: color .3s ease;
+        @include font($size: 22px, $weight: 500);
+
+        &:hover {
+            color: #23939F;
+        }
+
+        @include devices(xs) {
+            font-size: 20px;
+        }
+    }
+
+    // white tile with a blue chevron (as the "Barchasi" button)
+    &-arrow {
+        display: flex;
+        margin-left: auto;
+        padding: 8px;
+        border: 1px solid var(--slate200);
+        border-radius: 10px;
+        background: white;
+        transition: border-color .3s ease;
+
+        img {
+            width: 20px;
+            height: 20px;
+            transition: transform .3s ease;
+        }
+    }
+
+    &-link:hover &-arrow {
+        border-color: var(--blue500);
+
+        img {
+            transform: translateX(3px);
+        }
+    }
+
+    &-block {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 12px;
+    }
+
+    // the four platforms, two in a row
+    &-platforms {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+
+        .platform-pill {
+            white-space: normal;
+            font-size: 14px;
+            line-height: 1.2;
+        }
+
+        .platform-pill-in {
+            width: 100%;
+            height: auto;
+            min-height: 48px;
+            padding: 8px;
+        }
+    }
+
+    &-footer {
+        margin-top: auto;
+        padding-top: 12px;
+    }
+
+    // white card; the icon in a navy tile (the icons are white)
+    &-contact {
+        gap: 12px;
+        padding: 10px 12px;
+        border: 1px solid var(--slate200);
+        border-radius: 16px;
+        background: white;
+        color: var(--slate900);
+        transition: border-color .3s ease;
+        @include font($size: 16px, $weight: 500);
+
+        &-icon {
+            display: flex;
+            padding: 8px;
+            border-radius: 12px;
+            background: var(--navy);
+
+            img {
+                width: 20px;
+                height: 20px;
+            }
+        }
+
+        &-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+
+            span {
+                color: var(--slate600);
+                @include font($size: 13px);
+            }
+        }
+
+        &:hover {
+            border-color: #9ED8CB;
+            color: var(--slate900);
+        }
+    }
+
+    &-socials {
+        display: flex;
+        gap: 8px;
+    }
+
+    &-social {
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: var(--navy);
+        transition: background-color .3s ease, transform .3s ease;
+
+        // the icons are drawn upside down in the source file (as in the footer)
+        img {
+            width: 24px;
+            height: 24px;
+            scale: 1 -1;
+        }
+
+        &:hover {
+            background: var(--blue900);
+            transform: translateY(-2px);
+        }
+    }
+
+    // items come in one after another once the panel opens
+    &-list li,
+    &-block {
+        opacity: 0;
+        transform: translateX(24px);
+        transition: opacity .5s ease, transform .5s cubic-bezier(.22, 1, .36, 1);
+        transition-delay: calc(.1s + var(--i) * 50ms);
+    }
+
+    &.show &-list li,
+    &.showing &-list li,
+    &.show &-block,
+    &.showing &-block {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+// the page behind: navy, blurred
+.offcanvas-backdrop {
+    background-color: var(--navy);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+
+    &.show {
+        opacity: .35;
+    }
+}

@@ -1,0 +1,222 @@
+@use '../config/mixins' as *;
+
+// Figma "Frame 1948756877": 1640px row, 69px tall, on the page background.
+// Sticky; once the page is scrolled (main.js adds .is-scrolled) the row turns into a floating
+// white panel (Figma "Frame 1948756877", scrolled: radius 16, padding 16/16/20, soft shadow).
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    &-container {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        max-width: calc(var(--width-header) + (var(--gutter) * 2));
+        height: var(--height-header);
+        margin: 0 auto;
+        padding: 0 var(--gutter);
+        transition: padding .4s cubic-bezier(.22, 1, .36, 1), translate .4s cubic-bezier(.22, 1, .36, 1);
+
+        // the panel: on the content edges, a little taller than the row
+        &::before {
+            content: '';
+            position: absolute;
+            inset: -6px var(--gutter);
+            z-index: -1;
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .04), 0 12px 32px rgba(15, 23, 43, .06);
+            opacity: 0;
+            transition: opacity .4s ease;
+        }
+    }
+
+    // the content moves inside the panel, the panel sits 10px below the top of the screen
+    &.is-scrolled &-container {
+        padding: 0 calc(var(--gutter) + 16px) 0 calc(var(--gutter) + 20px);
+        translate: 0 16px;
+
+        &::before {
+            opacity: 1;
+        }
+
+        @include devices(md) {
+            padding: 0 calc(var(--gutter) + 10px) 0 calc(var(--gutter) + 12px);
+        }
+    }
+
+    &-logo {
+        flex: none;
+        gap: 8px;
+
+        img {
+            width: auto;
+            object-fit: contain;
+        }
+
+        &-mark {
+            height: 40px;
+        }
+
+        &-text {
+            height: 22px;
+        }
+    }
+
+    &-menu {
+        display: flex;
+        align-items: center;
+        gap: 52px;
+        transition: gap .4s cubic-bezier(.22, 1, .36, 1);
+
+        @include devices(xl) {
+            gap: 24px;
+        }
+
+        @include devices(lg) {
+            display: none;
+        }
+    }
+
+    &-menu-link {
+        color: var(--slate900);
+        white-space: nowrap;
+        transition: color .3s ease;
+        @include font($size: 18px, $line-height: 24px);
+
+        &:hover {
+            color: #23939F;
+        }
+
+        @include devices(xl) {
+            font-size: 16px;
+        }
+    }
+
+    &.is-scrolled &-menu {
+        gap: 32px;
+
+        @include devices(xl) {
+            gap: 20px;
+        }
+    }
+
+    &-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    // three lines that turn into a cross while the menu is open
+    &-burger {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 52px;
+        height: 52px;
+        padding: 0 15px;
+        border-radius: 16px;
+        background: var(--slate100);
+
+        span {
+            width: 100%;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--slate800);
+            transition: transform .3s ease, opacity .3s ease;
+        }
+
+        &[aria-expanded="true"] span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        &[aria-expanded="true"] span:nth-child(2) {
+            opacity: 0;
+        }
+
+        &[aria-expanded="true"] span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        @include devices(lg) {
+            display: flex;
+        }
+
+        @include devices(md) {
+            width: 44px;
+            height: 44px;
+            padding: 0 12px;
+            border-radius: 12px;
+        }
+    }
+}
+
+// Language switch (Figma "Frame 25"): slate-100 tile, flag + name + chevron
+.lang {
+    &-toggle {
+        gap: 6px;
+        height: 52px;
+        padding: 8px 14px;
+        border-radius: 16px;
+        background: var(--slate100);
+        color: var(--slate800);
+        @include font($size: 16px, $line-height: 24px);
+
+        &:hover {
+            background: var(--slate200);
+        }
+
+        @include devices(md) {
+            height: 44px;
+            padding: 8px 10px;
+            border-radius: 12px;
+        }
+    }
+
+    &-flag {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+    }
+
+    &-chevron {
+        width: 20px;
+        height: 20px;
+        transition: transform .3s ease;
+    }
+
+    &-toggle[aria-expanded="true"] &-chevron {
+        transform: rotate(180deg);
+    }
+
+    // only the flag where the eight links leave no room (1200–1400px) and on phones
+    &-text {
+        @media (min-width: 1200px) and (max-width: 1400px) {
+            display: none;
+        }
+
+        @include devices(xs) {
+            display: none;
+        }
+    }
+
+    &-item {
+        display: flex;
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        color: var(--slate800);
+        @include font($size: 16px, $line-height: 24px);
+
+        &:hover,
+        &.is-active {
+            background: var(--slate100);
+            color: var(--slate900);
+        }
+    }
+}

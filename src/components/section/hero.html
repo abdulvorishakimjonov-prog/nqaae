@@ -1,0 +1,88 @@
+<section class="hero">
+    <!-- Sky panel (Figma "Rectangle 24", 1888 x 994, 16px from the edges). It ends
+         --hero-overlap below the top of the showcase card, so the card always sits half in it -->
+    <div class="hero-head">
+        <img class="hero-sky" src="@/images/hero-sky.png" alt="" aria-hidden="true">
+
+        <div class="container hero-container">
+            <div class="hero-content">
+                <p class="hero-badge">O’zbekiston Respublikasi Prezidenti Administratsiyasi huzuridagi</p>
+                <h1 class="hero-title">Ta’lim sifatini ta’minlash milliy agentligi</h1>
+                <p class="hero-text">“Agentlik ta’lim tizimida sifatni ta’minlash, baholash va akkreditatsiya jarayonlarini
+                    xalqaro standartlar asosida yo‘lga qo‘yish, rivojlantirish va muvofiqlashtirishga mas’ul bo‘lgan
+                    markaziy davlat organidir”</p>
+            </div>
+
+            <div class="hero-platforms">
+                <p class="hero-platforms-title">Bizning platformalar</p>
+                <div class="hero-platforms-list">
+                    <a href="#" class="platform-pill">
+                        <span class="platform-pill-in">
+                            <img class="platform-pill-icon" src="@/images/platform-accreditation.svg" width="30" height="24" alt="">
+                            Akkreditatsiya platformasi
+                        </span>
+                    </a>
+                    <a href="#" class="platform-pill platform-pill--outfit">
+                        <span class="platform-pill-in">
+                            <img class="platform-pill-icon" src="@/images/platform-qualifications.svg" width="24" height="24" alt="">
+                            Milliy Malakalar Reestri
+                        </span>
+                    </a>
+                    <a href="#" class="platform-pill platform-pill--outfit">
+                        <span class="platform-pill-in">
+                            <img class="platform-pill-icon" src="@/images/platform-bsi.svg" width="45" height="24" alt="">
+                            BSI patformasi
+                        </span>
+                    </a>
+                    <a href="#" class="platform-pill platform-pill--outfit">
+                        <span class="platform-pill-in">
+                            <img class="platform-pill-icon" src="@/images/platform-rating.svg" width="24" height="24" alt="">
+                            Milliy reyting platformasi
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- the panel's bottom edge curves up into the sides of the card (Figma "Exclude") -->
+        <img class="hero-corner" src="@/images/hero-corner.svg" width="102" height="102" alt="" aria-hidden="true">
+        <img class="hero-corner hero-corner--right" src="@/images/hero-corner.svg" width="102" height="102" alt="" aria-hidden="true">
+    </div>
+
+    <div class="hero-showcase">
+        <div class="hero-showcase-in">
+            <!-- the clip goes to assets/videos/hero.mp4; until then the poster (Figma frame) shows -->
+            <div class="hero-media">
+                <div class="hero-video">
+                    <video autoplay muted loop playsinline preload="metadata" poster="@/images/hero-video.png" aria-label="Ta’lim sifatini ta’minlash milliy agentligi">
+                        <source src="@/assets/videos/hero.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <span class="border-run" aria-hidden="true"></span>
+            </div>
+
+            <div class="hero-members">
+                <p class="hero-members-title">A’zolik</p>
+                <!-- the logo set is written twice so the marquee can loop without a gap -->
+                <div class="hero-members-track">
+                    <div class="hero-members-list">
+                        <img class="hero-member hero-member--faded" src="@/images/member-inqaahe.png" width="157" height="38" alt="INQAAHE">
+                        <img class="hero-member" src="@/images/member-ceenqa.png" width="151" height="38" alt="CEENQA">
+                        <img class="hero-member" src="@/images/member-apqn.png" width="71" height="38" alt="APQN">
+                        <img class="hero-member hero-member--faded" src="@/images/member-inqaahe.png" width="157" height="38" alt="">
+                        <img class="hero-member" src="@/images/member-ceenqa.png" width="151" height="38" alt="">
+                        <img class="hero-member" src="@/images/member-apqn.png" width="71" height="38" alt="">
+                    </div>
+                    <div class="hero-members-list" aria-hidden="true">
+                        <img class="hero-member hero-member--faded" src="@/images/member-inqaahe.png" width="157" height="38" alt="">
+                        <img class="hero-member" src="@/images/member-ceenqa.png" width="151" height="38" alt="">
+                        <img class="hero-member" src="@/images/member-apqn.png" width="71" height="38" alt="">
+                        <img class="hero-member hero-member--faded" src="@/images/member-inqaahe.png" width="157" height="38" alt="">
+                        <img class="hero-member" src="@/images/member-ceenqa.png" width="151" height="38" alt="">
+                        <img class="hero-member" src="@/images/member-apqn.png" width="71" height="38" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
